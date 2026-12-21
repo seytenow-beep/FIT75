@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fit 75">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fit 75</title>
+<style>
+:root{color-scheme:dark;--bg:#101b29;--panel:#1c2b3b;--muted:#a8b8c8;--green:#55e6a5;--blue:#65bfff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(20px + env(safe-area-inset-bottom));max-width:650px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px}h1{font-size:28px;margin:0;letter-spacing:1px}small,.muted{color:var(--muted)}.panel{background:var(--panel);border-radius:17px;padding:16px;margin:12px 0}.hero{padding:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel);padding:15px;border-radius:15px}.big{font-size:29px;font-weight:750}.green{color:var(--green)}.blue{color:var(--blue)}.bar{height:10px;background:#344557;border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--green);width:0}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}nav button{padding:11px 3px;font-size:12px;background:#1c2b3b;color:var(--muted)}nav button.active{background:#31546a;color:var(--green)}button,input{font:inherit;border:0;border-radius:11px;padding:12px}button{background:var(--green);color:#10202a;font-weight:700;cursor:pointer}button.secondary{background:#2b4052;color:#fff}button.danger{background:#57333b;color:#ffd9df}input{width:100%;background:#304255;color:#fff;margin:5px 0 10px}label{display:block;color:var(--muted);font-size:12px;margin-top:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.item{padding:11px 0;border-bottom:1px solid #344557}.item:last-child{border:0}.item input[type=checkbox]{width:auto;margin:0 8px 0 0;accent-color:var(--green)}.item label{display:flex;align-items:center;color:#fff;font-size:15px;margin:0}.tabscreen{display:none}.tabscreen.active{display:block}.chart{width:100%;height:180px;display:block;background:#152333;border-radius:12px}.note{font-size:12px;color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:12px 0;font-size:14px}.pill{font-size:12px;color:var(--green);background:#25483e;padding:5px 9px;border-radius:30px}
+</style>
+</head>
+<body>
+<header><div><h1>FIT <span class="green">75</span></h1><small>ТВОЙ ПЕРСОНАЛЬНЫЙ FITNESS</small></div><span class="pill">МОЯ ЦЕЛЬ</span></header>
+<section class="panel hero">
+ <div class="muted">Текущий вес → цель</div>
+ <div class="row"><div><span class="big" id="heroWeight">96</span> кг</div><div class="green big">75 кг</div></div>
+ <div class="bar"><span id="progress"></span></div>
+ <div class="row muted"><small id="remaining">Осталось 21 кг</small><small id="percent">0%</small></div>
+</section>
+<div class="grid">
+ <div class="metric"><div class="muted">🔥 Съедено</div><div class="big" id="calTotal">0</div><small>из 2250 ккал</small></div>
+ <div class="metric"><div class="muted">💧 Вода</div><div class="big blue" id="waterTotal">0</div><small>мл сегодня</small></div>
+</div>
+<nav>
+ <button class="active" data-tab="home">Главная</button><button data-tab="food">Питание</button><button data-tab="weight">Вес</button><button data-tab="training">Тренировки</button>
+</nav>
+<main>
+<section class="tabscreen active" id="home">
+ <h2>Сегодня</h2>
+ <div class="panel"><div class="row"><b>Вода</b><span id="waterGoal" class="muted">0 / 2000 мл</span></div><div class="bar"><span id="waterBar"></span></div><div class="actions"><button class="secondary" data-water="200">+200 мл</button><button class="secondary" data-water="250">+250 мл</button><button class="secondary" data-water="500">+500 мл</button></div></div>
+ <div class="panel"><b>Записать вес</b><label>Вес в килограммах</label><input id="weightInput" type="number" step=".1" min="30" max="300" value="96"><button id="saveWeight">Сохранить вес</button></div>
+ <div class="panel"><b>Питание сегодня</b><div class="row"><span class="muted">Калории</span><b class="green" id="calSummary">0 / 2250 ккал</b></div><div class="bar"><span id="calBar"></span></div><button class="secondary" id="goFood">Добавить еду</button></div>
+ <p class="note">Взвешивайся утром в похожих условиях. Калории — ориентир, а не медицинское назначение.</p>
+</section>
+<section class="tabscreen" id="food">
+ <h2>Дневник питания</h2><div class="panel"><label>Блюдо или продукт</label><input id="foodName" placeholder="Например, курица с гречкой"><label>Калорийность, ккал</label><input id="foodKcal" type="number" min="1" placeholder="Например, 450"><button id="addFood">Добавить запись</button></div>
+ <div class="panel"><div class="row"><b>Сегодня съедено</b><b class="green" id="foodSum">0 ккал</b></div><div id="foodList" class="empty">Пока нет записей.</div></div>
+</section>
+<section class="tabscreen" id="weight">
+ <h2>История веса</h2><div class="panel"><div class="muted">Последний записанный вес</div><div class="big green" id="latestWeight">96 кг</div><canvas id="weightChart" class="chart" width="600" height="240"></canvas><p class="note">График строится по сохранённым измерениям. Старайся записывать вес 1–3 раза в неделю.</p></div>
+ <div class="panel"><b>Измерения</b><div id="weightList" class="empty">Пока нет записей.</div></div>
+</section>
+<section class="tabscreen" id="training">
+ <h2>Домашняя тренировка</h2><p class="muted">Начинай спокойно, разминайся 5–7 минут. Остановись при боли или плохом самочувствии.</p><div class="panel"><div class="row"><b>Тренировка всего тела</b><span class="pill">3 раза в неделю</span></div><div id="exerciseList"></div><div class="bar"><span id="trainingBar"></span></div><small id="trainingCount" class="muted">0 из 5 выполнено сегодня</small><div style="margin-top:12px"><button class="secondary" id="resetTraining">Сбросить отметки</button></div></div>
+</section>
+</main>
+<p class="note" style="text-align:center;margin:22px 0">FIT 75 • 96 → 75 КГ • ПОСТЕПЕННО И УСТОЙЧИВО</p>
+<script>
+const KEY='fit75-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const fresh=()=>({weights:[{date:today(),value:96}],foods:{},water:{},training:{}});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function foods(){return data.foods[today()]||[]}
+function water(){return data.water[today()]||0}
+function training(){return data.training[today()]||[]}
+function currentWeight(){return data.weights.length?data.weights[data.weights.length-1].value:96}
+function render(){
+ const w=currentWeight(),pct=Math.max(0,Math.min(100,(96-w)/21*100)),sum=foods().reduce((a,x)=>a+x.kcal,0);
+ document.getElementById('heroWeight').textContent=w.toFixed(1).replace('.0','');
+ document.getElementById('progress').style.width=pct+'%';document.getElementById('percent').textContent=pct.toFixed(1)+'%';document.getElementById('remaining').textContent='Осталось '+Math.max(0,75-w).toFixed(1)+' кг';
+ document.getElementById('calTotal').textContent=sum;document.getElementById('calSummary').textContent=sum+' / 2250 ккал';document.getElementById('foodSum').textContent=sum+' ккал';document.getElementById('calBar').style.width=Math.min(100,sum/2250*100)+'%';
+ document.getElementById('waterTotal').textContent=water();document.getElementById('waterGoal').textContent=water()+' / 2000 мл';document.getElementById('waterBar').style.width=Math.min(100,water()/2000*100)+'%';
+ document.getElementById('weightInput').value=w;document.getElementById('latestWeight').textContent=w+' кг';
+ document.getElementById('foodList').innerHTML=foods().length?foods().map((f,i)=>`<div class="item row"><span>${escapeHtml(f.name)}<small> · ${f.kcal} ккал</small></span><button class="danger" data-del-food="${i}">Удалить</button></div>`).join(''):'<div class="empty">Пока нет записей.</div>';
+ document.getElementById('weightList').innerHTML=data.weights.slice().reverse().map(x=>`<div class="item row"><span>${x.date}</span><b>${x.value} кг</b></div>`).join('');
+ const ex=[['Приседания','3 × 12'],['Отжимания от опоры','3 × 8–12'],['Тяга рюкзака','3 × 12'],['Ягодичный мостик','3 × 15'],['Планка','3 × 20–30 сек']];
+ document.getElementById('exerciseList').innerHTML=ex.map((e,i)=>`<div class="item"><label><input type="checkbox" data-ex="${i}" ${training().includes(i)?'checked':''}><span>${e[0]} <small> — ${e[1]}</small></span></label></div>`).join('');
+ document.getElementById('trainingBar').style.width=(training().length/5*100)+'%';document.getElementById('trainingCount').textContent=training().length+' из 5 выполнено сегодня';
+ drawChart();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawChart(){const c=document.getElementById('weightChart'),ctx=c.getContext('2d'),arr=data.weights.slice(-12);ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#344557';ctx.lineWidth=1;for(let i=1;i<5;i++){let y=i*42;ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(580,y);ctx.stroke()}if(!arr.length)return;let vals=arr.map(x=>x.value),min=Math.min(...vals,75)-1,max=Math.max(...vals,96)+1,span=max-min||1;ctx.strokeStyle='#55e6a5';ctx.lineWidth=4;ctx.beginPath();arr.forEach((x,i)=>{let px=35+(arr.length===1?0:i*535/(arr.length-1)),py=205-(x.value-min)/span*165;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();arr.forEach((x,i)=>{let px=35+(arr.length===1?0:i*535/(arr.length-1)),py=205-(x.value-min)/span*165;ctx.fillStyle='#55e6a5';ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button,.tabscreen').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');render()}));
+document.getElementById('goFood').onclick=()=>document.querySelector('[data-tab=food]').click();
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>{data.water[today()]=water()+Number(b.dataset.water);save()});
+document.getElementById('saveWeight').onclick=()=>{let v=Number(document.getElementById('weightInput').value);if(v>=30&&v<=300){data.weights.push({date:today(),value:v});save();document.querySelector('[data-tab=weight]').click()}};
+document.getElementById('addFood').onclick=()=>{let name=document.getElementById('foodName').value.trim(),kcal=Number(document.getElementById('foodKcal').value);if(!name||kcal<=0)return;(data.foods[today()]??=[]).push({name,kcal});document.getElementById('foodName').value='';document.getElementById('foodKcal').value='';save()};
+document.getElementById('foodList').onclick=e=>{let i=e.target.dataset.delFood;if(i!==undefined){let a=foods();a.splice(Number(i),1);save()}};
+document.getElementById('exerciseList').onchange=e=>{if(e.target.dataset.ex!==undefined){let a=training(),i=Number(e.target.dataset.ex);data.training[today()]=e.target.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}};
+document.getElementById('resetTraining').onclick=()=>{data.training[today()]=[];save()};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
